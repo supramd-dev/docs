@@ -32,6 +32,7 @@ creation: #  create atoms.
   create_phase: true  # boolean type. true: create atoms, false: ignore.
   create_seed: 466953 # int type, for create mode
   create_t_set: 600 # temperature double type, for creation mode
+  create_dist: uniform # initial velocity distribution: uniform (default) or gauss, string type
   lattice: # lattice structure used for creating atoms
     style: bcc # or fcc, or hcp
   alloy: # types of alloy

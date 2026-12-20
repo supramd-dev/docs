@@ -80,7 +80,7 @@ super::System system(env, super::AtomAlgorithm::VerletList);
 | System 方法 | 说明 |
 | -- | -- |
 | `createBox(lattice, box_size, lattice_const, cutoff, mpi_map={1,1,1})` | 创建模拟盒子并做 MPI 域分解。`box_size` 为各维晶格数（如 `{20,20,20}`）；`lattice_const`/`cutoff` 单位 Å；`mpi_map` 为节点内 rank 映射（对齐 cli `--map-mpi-inner-node`）。必须最先调用。 |
-| `createAtoms(elements, temperature, seed, alloy_seed=1024)` | 在晶格上创建原子。初速度按温度设定（Maxwell-Boltzmann 类分布 + 动量清零 + rescale）。`elements` 至少一个。 |
+| `createAtoms(elements, temperature, seed, alloy_seed=1024)` | 在晶格上创建原子。初速度取 `uniform` 分布（各分量均匀随机），随后清零总动量并 rescale 到 `temperature`；配置文件中的 `creation.create_dist` 不影响该 API（它固定为 `uniform`）。`elements` 至少一个。 |
 | `readAtoms(file_path, init_step, elements)` | 从二进制 `.atom` 文件读入（restart，bin dump 格式）；`init_step` 为续跑起始全局步号。**仅 hash 算法**。 |
 | `atomCount()` | 全体系原子数（MPI 全归约，现算）。 |
 | `box()` | 当前盒子几何 `BoxInfo`。 |
