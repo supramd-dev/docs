@@ -25,7 +25,7 @@ simulation:
 
 potential: # potential file config
   format: "setfl" # string type
-  type: "eam/alloy" # string type. Potential type used for simulation. Its value can be "eam/fs", "eam/alloy", "eam/cd", "lj/cut", "mlip2", or "custom".
+  type: "eam/alloy" # string type. Potential type used for simulation. Its value can be "eam/fs", "eam/alloy", "eam/cd", "lj/cut", "mlip2", "deepmd", or "custom".
   file_path: "FeCuNi.eam.alloy" # string type
 
 creation: #  create atoms.

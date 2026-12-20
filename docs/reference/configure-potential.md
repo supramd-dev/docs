@@ -39,6 +39,7 @@ potential: # potential file config
 | `eam/fs` | EAM  Finnis-Sinclair 势（setfl 格式） |
 | `eam/cd` | 二元的浓度相关 EAM 势（setfl 格式 + `h(x)` 多项式），详见 [CD-EAM 势函数](#cd-eam-势函数) |
 | `mlip2` | 机器学习势 mtp3（mlip-3），需要编译时开启 MLIP-2 支持，参见 [MTP 势函数](../build/mtp-potential.md) |
+| `deepmd` | deepmd-kit 机器学习势（DPA-1/2/3/4 等），需要编译时开启 deepmd 支持，参见 [deepmd-kit 势函数](../build/deepmd-potential.md) |
 | `lj/cut` | Lennard-Jones 截断势，其参数文件格式见 [Lennard-Jones 势函数参数文件](#lennard-jones-势函数参数文件) |
 | `custom` | 第三方（用户自定义）势函数，由编译进程序的用户源码提供，参见 [自定义势函数](../apis/custom-potential.md) |
 
@@ -59,10 +60,11 @@ potential: # potential file config
 
 ## potential.params
 类型：Map  
-说明：第三方势函数的参数，为自由格式的键值映射，程序不做任何解释，原样传递给势函数的一次性初始化
-`init()`;  
-当且仅当 `potential.type` 为 `custom` 时该选项有效，且为可选项;  
-支持嵌套映射与列表，势函数通过点号键（如 `well.depth`）访问嵌套项; 示例：
+说明：势函数的附加参数，为键值映射; 当 `potential.type` 为 `custom` 时，程序不做任何解释，
+原样传递给势函数的一次性初始化 `init()`; 当 `potential.type` 为 `deepmd` 时，
+支持 `gpu_rank` 与 `type_map` 两个键，详见 [deepmd-kit 势函数](../build/deepmd-potential.md);  
+该选项为可选项;  
+在 `custom` 下支持嵌套映射与列表，势函数通过点号键（如 `well.depth`）访问嵌套项; 示例：
 
 ```yaml
 potential:
