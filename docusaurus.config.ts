@@ -103,7 +103,8 @@ const config: Config = {
         {
           type: 'docsVersionDropdown',
           versions: {
-            current: {label: 'Unreleased Version 2026.02'},
+            current: {label: 'Unreleased Version 2027.01'},
+            '2026.02': {label: 'Version 2026.02'},
             '2026.01': {label: 'Version 2026.01'},
           },
           position: 'right',
